@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="pageTitle">Terbi – návod na klíč Geoapify</title>
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --bg-input: #171B28;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+    --good: #2DD4A7;
+    --warn: #FFB454;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .subtitle { color: var(--text-muted); margin: 0 0 24px; font-size: 15px; }
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .panel-warn { border-color: rgba(255, 180, 84, 0.35); }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--warn);
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .panel ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-muted); font-size: 13.5px; }
+  .panel li { margin-bottom: 8px; }
+  .panel a { color: var(--accent); }
+  ol.steps { list-style: none; counter-reset: krok; margin: 0; padding: 0; }
+  ol.steps > li {
+    counter-increment: krok;
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 28px;
+  }
+  ol.steps > li::before {
+    content: counter(krok);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(91, 124, 250, 0.15);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  ol.steps p { margin: 2px 0 0; }
+  ol.steps img {
+    display: block;
+    max-width: 100%;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .notice {
+    background: rgba(45, 212, 167, 0.1);
+    border: 1px solid rgba(45, 212, 167, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    margin: 8px 0 32px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  footer { margin-top: 40px; font-size: 13px; color: var(--text-muted); text-align: center; }
+  footer a { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="h1">Jak získat klíč Geoapify</h1>
+  <p class="subtitle" id="subtitle">Postup krok za krokem se snímky obrazovky. Snímky jsou z doby, kdy se appka jmenovala Penny, proto na nich to jméno uvidíš.</p>
+
+  <div class="panel panel-warn">
+    <div class="panel-title" id="panelTitle">
+      <span>&#9432;</span><span id="panelTitleText">Než začneš</span>
+    </div>
+    <ul id="panelList"></ul>
+  </div>
+
+  <ol class="steps" id="steps"></ol>
+
+  <div class="notice" id="transferNotice"></div>
+
+  <a class="cta" id="transferCta" href="/transfer.html">Přenést klíč do telefonu &rarr;</a>
+
+  <footer id="footer">
+    Terbi je nezávislý osobní projekt. Kontakt: <a href="mailto:info@terbivoice.com">info@terbivoice.com</a>
+  </footer>
+</div>
+
+<script>
+const jazyk = (navigator.language || '').toLowerCase().startsWith('cs') ? 'cs' : 'en';
+document.documentElement.lang = jazyk;
+
+const IMG = 'geoapify-guide/';
+
+const T = {
+  cs: {
+    pageTitle: 'Terbi – návod na klíč Geoapify',
+    h1: 'Jak získat klíč Geoapify',
+    subtitle: 'Postup krok za krokem se snímky obrazovky. Otevři si stránku vedle Geoapify a postupuj podle ní. Snímky jsou z doby, kdy se appka jmenovala Penny, proto na nich to jméno uvidíš.',
+    panelTitle: 'Než začneš',
+    panelList: [
+      'Klíč si vytvoříš na svém vlastním účtu Geoapify a souhlasíš přitom s jejich podmínkami, ne s podmínkami appky Terbi.',
+      'Geoapify má bezplatný tarif až na 3 000 požadavků denně, bez platební karty.',
+      'Celé to zvládneš v telefonu, počítač nepotřebuješ.',
+    ],
+    steps: [
+      { text: 'Otevři <a href="https://myprojects.geoapify.com/" target="_blank" rel="noreferrer">myprojects.geoapify.com</a>, ukáže se přihlášení. Nejrychlejší je „Sign in with Google“, nepřijde žádný ověřovací e-mail navíc. Kartu ani platbu nikde nechtějí. Když nechceš použít účet Google, zvol „Create an account“ a zaregistruj se e-mailem a heslem.', img: '01.png' },
+      { text: 'Jsi na stránce „Projects“. Klikni na „Create project“.', img: '02.png' },
+      { text: 'Pojmenuj projekt, třeba „Terbi“, a potvrď „OK“.', img: '03.png' },
+      { text: 'Otevře se stránka „API keys“ projektu a klíč už je vygenerovaný. Zkopíruj ho ikonou vedle něj.', img: '04.png' },
+    ],
+    transferNotice: 'Klíč máš zkopírovaný. Vlož ho do Terbi rovnou v telefonu (Menu → API klíče), nebo ho odsud přenes QR kódem:',
+    transferCta: 'Přenést klíč do telefonu →',
+    footer: 'Terbi je nezávislý osobní projekt. Kontakt: ',
+  },
+  en: {
+    pageTitle: 'Terbi – Geoapify key guide',
+    h1: 'How to get a Geoapify key',
+    subtitle: 'Step by step, with screenshots. Keep this page open next to Geoapify and follow along. The screenshots are from when the app was called Penny, so you will see that name in them.',
+    panelTitle: 'Before you start',
+    panelList: [
+      'You create the key on your own Geoapify account and agree to their terms, not to Terbi\'s.',
+      'Geoapify has a free plan with up to 3,000 requests a day and no payment card.',
+      'You can do all of it on your phone; no computer needed.',
+    ],
+    steps: [
+      { text: 'Open <a href="https://myprojects.geoapify.com/" target="_blank" rel="noreferrer">myprojects.geoapify.com</a> and a sign-in page appears. "Sign in with Google" is the fastest, with no extra verification email. No card or payment is asked for anywhere. If you would rather not use your Google account, pick "Create an account" and sign up with an email and password.', img: '01.png' },
+      { text: 'You are on the "Projects" page. Click "Create project".', img: '02.png' },
+      { text: 'Name the project, for example "Terbi", and confirm with "OK".', img: '03.png' },
+      { text: 'The project\'s "API keys" page opens with a key already generated. Copy it with the icon next to it.', img: '04.png' },
+    ],
+    transferNotice: 'Key copied. Paste it into Terbi on your phone (Menu → API keys), or move it there from here with a QR code:',
+    transferCta: 'Transfer the key to your phone →',
+    footer: 'Terbi is an independent personal project. Contact: ',
+  },
+};
+const t = T[jazyk];
+
+document.title = t.pageTitle;
+document.getElementById('h1').textContent = t.h1;
+document.getElementById('subtitle').textContent = t.subtitle;
+document.getElementById('panelTitleText').textContent = t.panelTitle;
+document.getElementById('panelList').innerHTML =
+  t.panelList.map((s) => '<li>' + s + '</li>').join('');
+document.getElementById('steps').innerHTML = t.steps
+  .map((k) => '<li><p>' + k.text + '</p><img src="' + IMG + k.img + '" alt=""></li>')
+  .join('');
+document.getElementById('transferNotice').textContent = t.transferNotice;
+document.getElementById('transferCta').textContent = t.transferCta;
+document.getElementById('footer').innerHTML =
+  t.footer + '<a href="mailto:info@terbivoice.com">info@terbivoice.com</a>';
+</script>
+</body>
+</html>

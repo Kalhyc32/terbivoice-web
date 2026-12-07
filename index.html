@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terbi – voice assistant for your phone</title>
+<meta name="description" content="Terbi is a voice assistant for Android. In English or Czech it calls, texts, reads your calendar, plays music and navigates.">
+<link rel="icon" href="orb.png">
+<link rel="alternate" hreflang="en" href="https://terbivoice.com/">
+<link rel="alternate" hreflang="cs" href="https://terbivoice.com/index.cs.html">
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; }
+  .top { display: flex; justify-content: flex-end; }
+  a.lang { color: var(--text-muted); font-size: 0.9rem; text-decoration: none; }
+  a.lang:hover { text-decoration: underline; }
+  header { display: flex; align-items: center; gap: 20px; margin: 24px 0 40px; }
+  header img { width: 64px; height: 64px; border-radius: 50%; flex: none; }
+  h1 { font-size: 2.1rem; margin: 0; letter-spacing: -0.02em; line-height: 1.2; }
+  .lead { font-size: 1.15rem; margin: 0 0 40px; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; }
+  section { margin-bottom: 44px; }
+  p { color: var(--text-muted); margin: 0 0 12px; }
+  .lead, .say li { color: var(--text); }
+  ul.say { list-style: none; margin: 0 0 16px; padding: 0; columns: 2 280px; column-gap: 32px; }
+  ul.say li { padding: 6px 0; break-inside: avoid; border-bottom: 1px solid var(--border); }
+  ul.say li span { display: block; color: var(--text-muted); font-size: 0.9rem; }
+  ul.links { margin: 0 0 12px; padding-left: 20px; color: var(--text-muted); }
+  ul.links li { margin-bottom: 6px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 56px;
+    padding-top: 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="lang" href="index.cs.html" hreflang="cs">Česky</a>
+  </div>
+
+  <header>
+    <img src="orb.png" alt="">
+    <h1>Terbi</h1>
+  </header>
+
+  <p class="lead">
+    A voice assistant for Android phones. You talk to her in English or Czech,
+    and the phone can stay where it is.
+  </p>
+
+  <section>
+    <h2>How to call her</h2>
+    <p>
+      Say "Hey Penny", or tap the circle in the app. The wake phrase is left
+      over from the app's earlier name; "Hey Terbi" will come later. She
+      answers to both "Terbi" and "Penny".
+    </p>
+  </section>
+
+  <section>
+    <h2>Things you can say</h2>
+    <ul class="say">
+      <li>"Call mom."</li>
+      <li>"Text Peter that I'm running late." <span>She asks before sending.</span></li>
+      <li>"What's my day like?"</li>
+      <li>"Set a 10-minute egg timer."</li>
+      <li>"Add milk and six eggs to the shopping list."</li>
+      <li>"Play Yellow by Coldplay."</li>
+      <li>"When do I need to leave for my 10 o'clock meeting?"</li>
+      <li>"Navigate me to my car."</li>
+      <li>"Tell me when Honza texts me."</li>
+      <li>"What is the code for my parcel?"</li>
+      <li>"Save a thought: call the supplier about the price tomorrow."</li>
+      <li>"What's on my screen?"</li>
+      <li>"I need to interpret between English and German."</li>
+      <li>"How long do I boil an egg for hard-boiled?"</li>
+    </ul>
+    <p>
+      You don't have to remember exact wording. If you're not sure how to ask,
+      ask her, for example "What can you do with the calendar?". The full list
+      with examples is in the app under Menu → What Terbi can do.
+    </p>
+  </section>
+
+  <section>
+    <h2>What you need</h2>
+    <p>
+      The Google Play version works with your own Gemini API key from Google.
+      You create the key in Google AI Studio; the free tier needs no payment
+      card. Short everyday commands such as alarms, timers, weather or the
+      shopping list are handled by Terbi itself, without Gemini.
+    </p>
+    <p>Step-by-step guides:</p>
+    <ul class="links">
+      <li><a href="gemini-guide.html">Gemini API key</a></li>
+      <li><a href="geoapify-guide.html">Geoapify key</a> for addresses, places and routes</li>
+      <li><a href="tts-guide.html">Google Cloud Text-to-Speech key</a> for a better voice (without it, Terbi uses the phone's own voice)</li>
+      <li><a href="spotify-guide.html">Spotify Client ID</a> to control Spotify</li>
+      <li><a href="transfer.html">Move a key from your computer to your phone</a> with a QR code</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Privacy</h2>
+    <p>
+      Terbi has no server of its own. Your lists, thoughts, memory and settings
+      stay on the phone. The app does not record or send audio; Gemini receives
+      the recognized text of your request under your key. The
+      <a href="privacy.html">privacy policy</a> describes exactly what goes
+      where.
+    </p>
+  </section>
+
+  <footer>
+    Terbi is an independent personal project, not affiliated with Google or
+    Spotify. Until December 2026 it was called Penny.<br>
+    Contact: <a href="mailto:info@terbivoice.com">info@terbivoice.com</a>
+  </footer>
+
+</div>
+</body>
+</html>

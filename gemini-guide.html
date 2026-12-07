@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="pageTitle">Terbi – návod na klíč Gemini API</title>
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --bg-input: #171B28;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+    --good: #2DD4A7;
+    --warn: #FFB454;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .subtitle { color: var(--text-muted); margin: 0 0 24px; font-size: 15px; }
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .panel-warn { border-color: rgba(255, 180, 84, 0.35); }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--warn);
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .panel ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-muted); font-size: 13.5px; }
+  .panel li { margin-bottom: 8px; }
+  .panel a { color: var(--accent); }
+  ol.steps { list-style: none; counter-reset: krok; margin: 0; padding: 0; }
+  ol.steps > li {
+    counter-increment: krok;
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 28px;
+  }
+  ol.steps > li::before {
+    content: counter(krok);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(91, 124, 250, 0.15);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  ol.steps p { margin: 2px 0 0; }
+  ol.steps img {
+    display: block;
+    max-width: 100%;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .notice {
+    background: rgba(45, 212, 167, 0.1);
+    border: 1px solid rgba(45, 212, 167, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    margin: 8px 0 32px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  footer { margin-top: 40px; font-size: 13px; color: var(--text-muted); text-align: center; }
+  footer a { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="h1">Jak získat klíč Gemini API</h1>
+  <p class="subtitle" id="subtitle">Postup krok za krokem se snímky obrazovky. Snímky jsou z doby, kdy se appka jmenovala Penny, proto na nich to jméno uvidíš.</p>
+
+  <div class="panel panel-warn">
+    <div class="panel-title" id="panelTitle">
+      <span>&#9432;</span><span id="panelTitleText">Než začneš</span>
+    </div>
+    <ul id="panelList"></ul>
+    <div style="margin-top:10px"><a id="termsLink" href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Podmínky Gemini API &rarr;</a></div>
+  </div>
+
+  <ol class="steps" id="steps"></ol>
+
+  <div class="notice" id="transferNotice"></div>
+
+  <a class="cta" id="transferCta" href="/transfer.html">Přenést klíč do telefonu &rarr;</a>
+
+  <footer id="footer">
+    Terbi je nezávislý osobní projekt. Kontakt: <a href="mailto:info@terbivoice.com">info@terbivoice.com</a>
+  </footer>
+</div>
+
+<script>
+// Appka jazyk stránky pozná z prohlížeče (navigator.language), stejně jako
+// transfer.html - appka nemá vlastní přepínač, tahle stránka je jen
+// zrcadlo tutoriálu z appky Terbi (Menu -> Získat API klíče -> Gemini).
+const jazyk = (navigator.language || '').toLowerCase().startsWith('cs') ? 'cs' : 'en';
+document.documentElement.lang = jazyk;
+
+const IMG = 'gemini-guide/';
+
+const T = {
+  cs: {
+    pageTitle: 'Terbi – návod na klíč Gemini API',
+    h1: 'Jak získat klíč Gemini API',
+    subtitle: 'Postup krok za krokem se snímky obrazovky. Otevři si stránku vedle Google AI Studia a postupuj podle ní. Snímky jsou z doby, kdy se appka jmenovala Penny, proto na nich to jméno uvidíš.',
+    panelTitle: 'Než začneš',
+    panelList: [
+      'Klíč si vytvoříš na svém vlastním účtu Google a souhlasíš přitom s podmínkami Googlu, ne s podmínkami appky Terbi.',
+      'Google výslovně píše, že když někdo zneužije nezabezpečený klíč, finančně za to odpovídáš ty. Klíč nikomu neposílej a nikde ho nezveřejňuj.',
+      'AI Studio chce potvrdit, že jde o vývojářské použití. Platí to pro každého, kdo si tam klíč vytváří, i když sám nic neprogramuje: klíč prostě vzniká ve vývojářské konzoli, ne v běžné appce Gemini.',
+      'Gemini API má bezplatnou úroveň bez platební karty. Aktuální denní limit svého klíče uvidíš po přihlášení v AI Studiu (Dashboard → Rate limits).',
+    ],
+    termsLink: 'Podmínky Gemini API →',
+    steps: [
+      { text: 'Otevři <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">aistudio.google.com/apikey</a>. Stránka tě pošle na přihlášení Google, vyber nebo zadej svůj účet.', img: '01.png' },
+      { text: 'Nejdřív se ukáže „Welcome to AI Studio“ s podmínkami. Zaškrtni souhlas a klikni na „Continue“.', img: '02.png' },
+      { text: 'Jsi na stránce „API Keys“. Klikni vpravo nahoře na „Create API key“.', img: '03.png' },
+      { text: 'AI Studio chce projekt Google Cloud. V rozbalovací nabídce zvol „Create project“.', img: '04.png' },
+      { text: 'Pojmenuj projekt, třeba „Terbi“, a potvrď „Create project“.', img: '05.png' },
+      { text: 'Vrátíš se zpátky a projekt už je vybraný. Klikni na „Create key“.', img: '06.png' },
+      { text: 'Celý klíč se ukáže jen tentokrát. Hned ho zkopíruj tlačítkem „Copy key“, potom už bude vidět jen napůl skrytý.', img: '07.png' },
+      { text: 'Jsi zpátky na seznamu a nový klíč je v něm vedle případných starších.', img: '08.png' },
+    ],
+    transferNotice: 'Klíč máš zkopírovaný. Vlož ho do Terbi rovnou v telefonu (Menu → API klíče), nebo ho odsud přenes QR kódem:',
+    transferCta: 'Přenést klíč do telefonu →',
+    footer: 'Terbi je nezávislý osobní projekt. Kontakt: ',
+  },
+  en: {
+    pageTitle: 'Terbi – Gemini API key guide',
+    h1: 'How to get a Gemini API key',
+    subtitle: 'Step by step, with screenshots. Keep this page open next to Google AI Studio and follow along. The screenshots are from when the app was called Penny, so you will see that name in them.',
+    panelTitle: 'Before you start',
+    panelList: [
+      'You create the key on your own Google account and agree to Google\'s terms, not to Terbi\'s.',
+      'Google states plainly that you are financially responsible if an unsecured key is misused. Do not send the key to anyone or post it anywhere.',
+      'AI Studio asks you to confirm developer use. That applies to everyone who creates a key there, even if you never write code: the key is made in a developer console, not in the regular Gemini app.',
+      'The Gemini API has a free tier with no payment card. Once you are signed in, AI Studio shows the current daily limit of your key (Dashboard → Rate limits).',
+    ],
+    termsLink: 'Gemini API terms →',
+    steps: [
+      { text: 'Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">aistudio.google.com/apikey</a>. It sends you to Google sign-in; pick or enter your account.', img: 'en/01.png' },
+      { text: 'First you see "Welcome to AI Studio" with its terms. Check the box and click "Continue".', img: '02.png' },
+      { text: 'You are on the "API Keys" page. Click "Create API key" in the top right.', img: '03.png' },
+      { text: 'AI Studio needs a Google Cloud project. In the dropdown, pick "Create project".', img: '04.png' },
+      { text: 'Name the project, for example "Terbi", and confirm with "Create project".', img: '05.png' },
+      { text: 'You are back with the project selected. Click "Create key".', img: '06.png' },
+      { text: 'The full key is shown only this once. Copy it right away with "Copy key"; after that it only appears partly hidden.', img: '07.png' },
+      { text: 'You are back on the list, and the new key is there next to any older ones.', img: '08.png' },
+    ],
+    transferNotice: 'Key copied. Paste it into Terbi on your phone (Menu → API keys), or move it there from here with a QR code:',
+    transferCta: 'Transfer the key to your phone →',
+    footer: 'Terbi is an independent personal project. Contact: ',
+  },
+};
+const t = T[jazyk];
+
+document.title = t.pageTitle;
+document.getElementById('h1').textContent = t.h1;
+document.getElementById('subtitle').textContent = t.subtitle;
+document.getElementById('panelTitleText').textContent = t.panelTitle;
+document.getElementById('termsLink').textContent = t.termsLink;
+document.getElementById('panelList').innerHTML =
+  t.panelList.map((s) => '<li>' + s + '</li>').join('');
+document.getElementById('steps').innerHTML = t.steps
+  .map((k) => '<li><p>' + k.text + '</p><img src="' + IMG + k.img + '" alt=""></li>')
+  .join('');
+document.getElementById('transferNotice').textContent = t.transferNotice;
+document.getElementById('transferCta').textContent = t.transferCta;
+document.getElementById('footer').innerHTML =
+  t.footer + '<a href="mailto:info@terbivoice.com">info@terbivoice.com</a>';
+</script>
+</body>
+</html>

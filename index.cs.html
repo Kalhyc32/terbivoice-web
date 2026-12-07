@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terbi – hlasová asistentka do telefonu</title>
+<meta name="description" content="Terbi je hlasová asistentka pro Android. Česky nebo anglicky zavolá, napíše SMS, přečte kalendář, pustí hudbu a naviguje.">
+<link rel="icon" href="orb.png">
+<link rel="alternate" hreflang="en" href="https://terbivoice.com/">
+<link rel="alternate" hreflang="cs" href="https://terbivoice.com/index.cs.html">
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; }
+  .top { display: flex; justify-content: flex-end; }
+  a.lang { color: var(--text-muted); font-size: 0.9rem; text-decoration: none; }
+  a.lang:hover { text-decoration: underline; }
+  header { display: flex; align-items: center; gap: 20px; margin: 24px 0 40px; }
+  header img { width: 64px; height: 64px; border-radius: 50%; flex: none; }
+  h1 { font-size: 2.1rem; margin: 0; letter-spacing: -0.02em; line-height: 1.2; }
+  .lead { font-size: 1.15rem; margin: 0 0 40px; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; }
+  section { margin-bottom: 44px; }
+  p { color: var(--text-muted); margin: 0 0 12px; }
+  .lead, .say li { color: var(--text); }
+  ul.say { list-style: none; margin: 0 0 16px; padding: 0; columns: 2 280px; column-gap: 32px; }
+  ul.say li { padding: 6px 0; break-inside: avoid; border-bottom: 1px solid var(--border); }
+  ul.say li span { display: block; color: var(--text-muted); font-size: 0.9rem; }
+  ul.links { margin: 0 0 12px; padding-left: 20px; color: var(--text-muted); }
+  ul.links li { margin-bottom: 6px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 56px;
+    padding-top: 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="lang" href="index.html" hreflang="en">English</a>
+  </div>
+
+  <header>
+    <img src="orb.png" alt="">
+    <h1>Terbi</h1>
+  </header>
+
+  <p class="lead">
+    Hlasová asistentka pro telefony s Androidem. Mluvíš na ni česky nebo
+    anglicky a telefon přitom nemusíš brát do ruky.
+  </p>
+
+  <section>
+    <h2>Jak ji zavolat</h2>
+    <p>
+      Řekni „Hey Penny“, nebo klepni na kolečko v appce. Budicí slovo zůstalo
+      z dřívějšího jména appky, „Hey Terbi“ přibude později. Oslovit ji můžeš
+      „Terbi“ i „Penny“.
+    </p>
+  </section>
+
+  <section>
+    <h2>Co jí můžeš říct</h2>
+    <ul class="say">
+      <li>„Zavolej mamince.“</li>
+      <li>„Napiš SMS Petrovi, že jdu pozdě.“ <span>Před odesláním se zeptá.</span></li>
+      <li>„Co mě dnes čeká?“</li>
+      <li>„Nastav časovač na 10 minut na vajíčka.“</li>
+      <li>„Přidej mléko a chleba na nákup.“</li>
+      <li>„Pusť Yellow od Coldplay.“</li>
+      <li>„Kdy musím vyrazit na schůzku v deset?“</li>
+      <li>„Naviguj mě k autu.“</li>
+      <li>„Až mi napíše Honza, řekni mi to.“</li>
+      <li>„Jaký je kód k balíku?“</li>
+      <li>„Ulož myšlenku: zítra zavolat dodavateli kvůli ceně.“</li>
+      <li>„Co mám na displeji?“</li>
+      <li>„Potřebuju tlumočit česko-německy.“</li>
+      <li>„Jak dlouho se vaří vejce natvrdo?“</li>
+    </ul>
+    <p>
+      Přesné znění si pamatovat nemusíš. Když nevíš, jak něco říct, zeptej se
+      jí třeba „Co umíš s kalendářem?“. Všechno s příklady najdeš v appce
+      v Menu → Co Terbi umí.
+    </p>
+  </section>
+
+  <section>
+    <h2>Co k tomu potřebuješ</h2>
+    <p>
+      Verze z Google Play pracuje s tvým vlastním klíčem Gemini API od Googlu.
+      Klíč si vytvoříš v Google AI Studiu, bezplatná úroveň nechce platební
+      kartu. Krátké běžné povely, třeba budík, časovač, počasí nebo nákupní
+      seznam, vyřídí Terbi sama bez Gemini.
+    </p>
+    <p>Návody krok za krokem:</p>
+    <ul class="links">
+      <li><a href="gemini-guide.html">Klíč Gemini API</a></li>
+      <li><a href="geoapify-guide.html">Klíč Geoapify</a> pro adresy, místa a trasy</li>
+      <li><a href="tts-guide.html">Klíč Google Cloud Text-to-Speech</a> pro kvalitnější hlas (bez něj mluví hlasem telefonu)</li>
+      <li><a href="spotify-guide.html">Spotify Client ID</a> pro ovládání Spotify</li>
+      <li><a href="transfer.html">Přenos klíče z počítače do telefonu</a> přes QR kód</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Soukromí</h2>
+    <p>
+      Terbi nemá vlastní server. Seznamy, myšlenky, paměť a nastavení zůstávají
+      v telefonu. Zvuk appka nenahrává ani neposílá, do Gemini jde rozpoznaný
+      text požadavku pod tvým klíčem. Co přesně kam odchází, popisují
+      <a href="privacy.cs.html">zásady ochrany soukromí</a>.
+    </p>
+  </section>
+
+  <footer>
+    Terbi je nezávislý osobní projekt, nemá nic společného s Googlem ani
+    Spotify. Do prosince 2026 se jmenovala Penny.<br>
+    Kontakt: <a href="mailto:info@terbivoice.com">info@terbivoice.com</a>
+  </footer>
+
+</div>
+</body>
+</html>

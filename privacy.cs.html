@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zásady ochrany soukromí – Terbi</title>
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px 96px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  a.back, a.lang { color: var(--text-muted); font-size: 0.9rem; text-decoration: none; }
+  a.back:hover, a.lang:hover { text-decoration: underline; }
+  h1 { font-size: 1.9rem; margin: 20px 0 4px; letter-spacing: -0.02em; }
+  .updated { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 40px; }
+  h2 { font-size: 1.15rem; margin: 40px 0 12px; }
+  p, li { color: var(--text-muted); }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 10px; }
+  li strong { color: var(--text); }
+  a { color: var(--accent); }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 56px;
+    padding-top: 24px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="back" href="index.cs.html">&larr; Terbi</a>
+    <a class="lang" href="privacy.html">English version</a>
+  </div>
+  <h1>Zásady ochrany soukromí</h1>
+  <p class="updated">Poslední aktualizace: 7. prosince 2026</p>
+
+  <p>
+    Terbi (do prosince 2026 Penny) je osobní, nezávislá hlasová asistentka. Tahle stránka vysvětluje,
+    k jakým datům appka přistupuje, proč, a co se s nimi děje. Terbi funguje
+    na jednom pravidle: jedná, když ji o to požádáš, nebo ve chvíli, kterou
+    si sám nastavíš (třeba krátký přehled po připojení telefonu k autu,
+    připomenutí nebo budík). Tyto věci jde kdykoli vypnout v menu Terbi nebo
+    zrušit. Nic jiného z vlastní iniciativy Terbi nespouští, dál neposlouchá
+    ani neposílá.
+  </p>
+
+  <h2>Vlastní klíče</h2>
+  <p>
+    Ve verzi z Google Play pracuje Terbi s tvým vlastním klíčem Google Gemini
+    API a volitelně i s tvými klíči pro hlas Google Cloud (Text-to-Speech),
+    Geoapify a Spotify. Požadavky, které tyto služby potřebují, jdou přímo
+    z telefonu k poskytovateli pod tvým klíčem a platí pro ně podmínky
+    poskytovatele. Podle podmínek Gemini API smí Google obsah poslaný
+    s bezplatným klíčem (bez fakturace) používat ke zlepšování svých služeb
+    a mohou ho číst lidští posuzovatelé, s placeným klíčem (zapnutá
+    fakturace) ne. Klíče jsou v telefonu uložené šifrovaně a vývojáři se
+    nikdy neposílají.
+  </p>
+
+  <h2>Kdo appku provozuje</h2>
+  <p>
+    Terbi vyvíjí a provozuje nezávislý vývojář jako osobní projekt.
+    Pro účely GDPR je tahle osoba správcem údajů, které appka zpracovává. Kontakt je stejný jako níže na stránce (<a href="mailto:info@terbivoice.com">info@terbivoice.com</a>).
+  </p>
+
+  <h2>Právní základ zpracování</h2>
+  <p>
+    Appka zpracovává tvoje údaje na základě tvého souhlasu: tím, že jí
+    propojíš Google nebo Spotify účet, udělíš appce oprávnění k mikrofonu,
+    kontaktům, poloze nebo kameře v telefonu, případně ji přímo použiješ.
+    Souhlas můžeš kdykoliv odvolat (viz „Tvoje práva podle GDPR“ níže), appka pak okamžitě přestane příslušná data zpracovávat.
+  </p>
+
+  <h2>Google účet</h2>
+  <p>
+    Verze Terbi z Google Play se k tvému Google účtu nepřihlašuje a nežádá
+    k němu žádná oprávnění. Kalendář Terbi čte přímo z telefonu (viz
+    „Kalendáře v telefonu“ níže) a seznamy, úkoly i myšlenky má Terbi
+    u sebe v telefonu.
+  </p>
+  <p>Google účet jde propojit jen ve verzích, které nabízejí převod tvých dřívějších dat z Googlu, a jen když se tak rozhodneš. Ty pak žádají:</p>
+  <ul>
+    <li><strong>Google Úkoly</strong>: k převodu dřívějších seznamů a úkolů do Terbi. V Úkolech Google se nic nezmění.</li>
+    <li><strong>Disk (jen soubory vytvořené appkou)</strong>: Terbi vidí jen soubory, které sama vytvořila (tvoje dřívější myšlenky a diagnostický log), nikdy jiné soubory na tvém Disku.</li>
+  </ul>
+  <p>Terbi nikdy nežádá širší přístup k tvému Google účtu, než tohle.</p>
+
+  <h2>Data ze Spotify účtu</h2>
+  <p>
+    Pokud propojíš Spotify, appka umí jménem tebe ovládat přehrávání (spustit,
+    pozastavit, přeskočit, vyhledat, hlasitost). Nepřistupuje k historii
+    poslechu, uložené knihovně ani žádným osobním datům nad rámec toho,
+    co potřebuje k ovládání přehrávání.
+  </p>
+
+  <h2>Data v telefonu</h2>
+  <ul>
+    <li><strong>Mikrofon</strong>: malý model v telefonu poslouchá jen budicí frázi, otisk hlasu (když zapneš ověření hlasu) zůstává taky v telefonu a v šifrované záloze do souboru, když si ji uděláš (viz „Záloha do souboru“ níže). Po budicí frázi nebo klepnutí dostane řeč služba rozpoznávání řeči v telefonu (na většině telefonů od Googlu, která ji podle svých podmínek zpracuje v telefonu nebo na svých serverech). Terbi sama zvuk nenahrává, neukládá ani neposílá. Do Gemini jde jen rozpoznaný text požadavku.</li>
+    <li><strong>Kontakty</strong>: seznam kontaktů se čte v telefonu kvůli přiřazení jména k číslu a nikam se nenahrává. Když se požadavek týká kontaktu („napiš Anně“), jméno a údaje potřebné k požadavku můžou být součástí textu pro Gemini.</li>
+    <li><strong>Výpis hovorů a SMS</strong>: jen když Terbi nastavíš jako výchozího digitálního asistenta. Výpis hovorů Terbi čte v telefonu kvůli otázkám jako „Kdo mi volal?“ a SMS pošle jen na tvůj pokyn a po tvém potvrzení, bez potvrzení nic neodejde. Jména a čísla, na která se ptáš, můžou být součástí textu pro Gemini. Výpis hovorů ani zprávy se jinam nenahrávají.</li>
+    <li><strong>Poloha</strong>: jen u požadavků, které ji potřebují: navigace, počasí „tady“, místa v okolí, „kde jsem“, zaparkované auto a kdy vyrazit na událost z kalendáře. Poloha přitom jde do Geoapify (adresy a trasy), Open-Meteo (počasí, pyl, ovzduší) nebo Gemini (otázky na místa), jen jako součást daného požadavku.</li>
+    <li><strong>Fotoaparát</strong>: jen když Terbi výslovně požádáš, ať se na něco podívá, nebo k načtení QR kódu s klíčem (čte se v telefonu). Fotka jde jednou do Gemini kvůli odpovědi a appka ji neukládá.</li>
+    <li><strong>Obrazovka</strong>: na otázku „Co mám na obrazovce?“ se Android pokaždé zeptá na souhlas, Terbi pak udělá jeden snímek, pošle ho do Gemini kvůli odpovědi a neuloží ho. Žádný průběžný záznam ani přenos.</li>
+    <li><strong>Oznámení a zprávy</strong>: Terbi čte oznámení nahlas, shrnuje zprávy a e-maily nebo na ně odpovídá jen na tvůj pokyn. Text zpráv, na které se ptáš, pak jde do Gemini. Sama od sebe obsah oznámení nečte, neukládá ani na něj nereaguje.</li>
+    <li><strong>Kalendáře v telefonu</strong>: Terbi čte, přidává, mění a maže události v kalendářích v telefonu, i v Kalendáři Google, který si Android synchronizuje sám; Terbi se kvůli tomu ke Googlu nepřihlašuje. Před smazáním se zeptá. Názvy a časy událostí, které se týkají tvé otázky, můžou jít do Gemini.</li>
+    <li><strong>Sdílení do Terbi</strong>: text, obrázek nebo PDF, které Terbi nasdílíš z jiné aplikace, jde do Gemini spolu s tvým požadavkem.</li>
+  </ul>
+
+  <h2>Kde se co ukládá</h2>
+  <p>
+    Přihlašovací tokeny (Spotify, a Google jen ve verzích s převodem
+    dřívějších dat) a tvoje klíče API appka ukládá zašifrovaně přímo
+    v telefonu (bezpečné úložiště Androidu) a používá je jen k přímé
+    komunikaci s vlastními servery poskytovatele tvým jménem. Appka nemá žádný svůj server a tokeny ani klíče nikam jinam neposílá. Seznamy,
+    myšlenky, poznámky a nastavení appky (jazyk, barva appky, uložené místo
+    zaparkování apod.) jsou uložené jako soubory v telefonu.
+  </p>
+
+    <h2>Zabezpečení dat</h2>
+    <p>
+      Veškerá komunikace appky se službami, které používá (Google Gemini
+      API, Spotify a další uvedené níže), je šifrovaná (HTTPS/TLS) po celou
+      dobu přenosu. Přihlašovací tokeny a klíče API appka ukládá v bezpečném
+      úložišti Androidu (hardwarově šifrovaném, pokud to telefon podporuje),
+      nikdy jako čistý text. Appka nemá žádný svůj server. Kalendář,
+      seznamy, myšlenky ani jiná data appka nikdy nekopíruje ani neukládá na
+      žádný server, který by provozoval vývojář. Co požadavek potřebuje,
+      putuje přímo mezi tvým telefonem a poskytovatelem (třeba Google Gemini
+      API) jen za účelem vyřízení tvého požadavku a Terbi si to tam dál
+      neponechává. Žádná jiná strana, vývojáře nevyjímaje, k tvým datům nemá
+      samostatný přístup.
+    </p>
+
+  <h2>Jak dlouho appka data uchovává</h2>
+  <p>
+    Přihlašovací tokeny a nastavení appky zůstávají v telefonu, dokud
+    appku neodpojíš nebo neodinstaluješ. Terbi si postupně vytváří krátký
+    seznam faktů o tobě (třeba jména blízkých, oblíbené věci), aby odpovídala
+    přesněji. Seznam je uložený v telefonu, fakta související s požadavkem
+    jdou spolu s ním do Gemini. Diagnostický log zůstává v telefonu
+    a nejstarší záznamy se z něj mažou samy; z telefonu odejde, jen když ho
+    sám nasdílíš přes Sdílet Androidu a vybereš, kam půjde.
+  </p>
+
+  <h2>Záloha do souboru</h2>
+  <p>
+    V Menu → Záloha dat můžeš data Terbi (paměť, místa, nastavení a podobně)
+    uložit do souboru. Soubor je šifrovaný heslem, které si zvolíš
+    (AES-256-GCM), a uloží se jen tam, kam ho uložíš. Klíče API, přihlášení
+    a oprávnění v něm nejsou. Volitelně ho Terbi pravidelně ukládá do složky,
+    kterou si vybereš. Vývojář ho nikdy nedostane a bez hesla ho nikdo
+    neotevře.
+  </p>
+
+  <h2>Záloha Androidu</h2>
+  <p>
+    Na Androidu 9 a novějším může vlastní záloha telefonu uložit věci, které
+    v Terbi vytvoříš (seznamy a úkoly, myšlenky, poznámky „kde co je“,
+    vlastní povely, rutiny, připomínky do auta a nastavení bez tajemství) do zálohy tvého Google účtu a vrátit je na novém telefonu. Terbi to
+    dovolí jen se šifrováním koncovým zařízením (zámkem obrazovky): bez
+    zámku obrazovky se nic nezálohuje a zálohu nepřečte Google ani vývojář.
+    Otisk hlasu, důvěryhodné kontakty, nastavení zamčeného telefonu, klíče
+    a přihlášení v ní nikdy nejsou. Zálohu zapneš nebo vypneš v nastavení
+    telefonu.
+  </p>
+  <p>
+    Volitelně může tahle záloha nést i tvoje místa, fakta o tobě, která si
+    Terbi pamatuje, a „kdo je kdo“ (přezdívky tvých kontaktů). Výchozí je
+    vypnuto; zapneš to sám v Menu → Záloha dat, na konci průvodce nebo
+    hlasem („zálohuj i osobní věci“) a stejně to vypneš, tím tahle kopie
+    z příští zálohy zmizí. Platí stejné šifrování koncovým zařízením
+    (zámkem obrazovky), takže ji nepřečte Google ani vývojář. Na novém
+    telefonu je Terbi vrátí jen tam, kde zatím nic není.
+  </p>
+
+  <h2>Zpracování třetími stranami</h2>
+  <p>
+    Aby ti Terbi rozuměla a odpověděla, jde text požadavku (a když je
+    potřeba, i věci popsané výš) do Google Gemini API. Podle toho, na co se
+    ptáš a jaké klíče přidáš, Terbi používá i: službu rozpoznávání řeči
+    v telefonu, Google Cloud Text-to-Speech (volitelný hlas, jinak hlas
+    telefonu), Geoapify (místa, adresy a trasy), Open-Meteo (počasí, pyl,
+    ovzduší, bez účtu), Spotify (ovládání přehrávání) a veřejné zpravodajské
+    kanály, které si vybereš (jen stahování). Každý poskytovatel zpracuje
+    jen to, co je k požadavku potřeba, podle svých podmínek. Terbi data
+    nesdílí s inzerenty, obchodníky s daty ani s nikým dalším a nic
+    neprodává.
+  </p>
+  <p>
+    <strong>Soulad s „Limited Use“:</strong> appka data získaná z Google
+    Workspace API (Úkoly a Disk, jen ve verzích, které umí propojit Google účet) používá a předává v souladu se
+    <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy" target="_blank" rel="noopener">zásadami Google API Services User Data Policy</a>,
+    včetně požadavků „Limited Use“. Tahle data appka použije jen k vyřízení
+    konkrétního požadavku, který právě vyslovíš. Nikdy je nepoužívá,
+    nepředává ani neprodává za účelem vývoje, trénování nebo vylepšování
+    žádného obecného či základního AI/ML modelu, včetně Google Gemini, které
+    appka volá jen kvůli odpovědi na tenhle jeden dotaz.
+  </p>
+
+  <h2>Diagnostika pádů appky (Firebase Crashlytics)</h2>
+  <p>
+    Appka používá Firebase Crashlytics k automatickému zachycení a
+    nahlášení pádů a chyb, aby se daly najít a opravit. Posílá se
+    výhradně technický obsah: typ výjimky a stack trace, plus základní
+    informace o zařízení (model telefonu, verze Androidu, verze appky).
+    Crashlytics nikdy nedostane obsah tvé konverzace, události v
+    kalendáři, poznámky, zprávy ani nic dalšího z vlastního podrobného logu appky. Ten zůstává v telefonu bez ohledu na to, jestli k pádu dojde. Crashlytics provozuje Google/Firebase
+    podle vlastních zásad ochrany soukromí.
+  </p>
+
+  <h2>Předávání dat mimo EU</h2>
+  <p>
+    Rozpoznávání řeči, odpovědi Gemini a hlasový výstup appka zajišťuje
+    přes cloudové služby Google, které tvůj dotaz mohou zpracovat i na
+    serverech mimo Evropskou unii/EHP. Tohle zpracování probíhá v rámci
+    Google vlastních standardních smluvních doložek a certifikací pro
+    předávání dat mimo EU.
+  </p>
+
+  <h2>Tvoje práva podle GDPR</h2>
+  <p>
+    Máš právo na přístup ke svým údajům, jejich opravu, výmaz, omezení
+    zpracování, přenositelnost a vznesení námitky proti zpracování.
+    Vzhledem k tomu, že appka nemá vlastní server a data drží přímo ve tvém telefonu, máš k nim už teď přímý přístup:
+  </p>
+  <ul>
+    <li><strong>Spotify účet</strong> (a Google účet ve verzích, které ho nabízejí) můžeš kdykoliv v appce odpojit, čímž appce okamžitě zanikne přístup. Appka nemá vlastní server, takže neexistuje žádná další kopie dat, kterou by bylo potřeba mazat zvlášť.</li>
+    <li><strong>Dlouhodobé poznámky, které si o tobě appka postupně buduje</strong> (např. jména blízkých, preference), smažeš smazáním dat appky v nastavení telefonu (Nastavení → Aplikace → Terbi → Úložiště) nebo odinstalováním appky.</li>
+    <li><strong>Diagnostický log, který někam nasdílíš</strong> (nebo který verze s Google účtem zkopírovala na tvůj vlastní Disk), zůstává tam, kam odešel, dokud ho tam nesmažeš; Terbi ho smazat nemůže.</li>
+  </ul>
+  <p>
+    Pokud si s něčím z tohohle nevíš rady, napiš na e-mail níž. Máš také
+    právo podat stížnost u dozorového úřadu, v České republice je to
+    <a href="https://www.uoou.cz" target="_blank" rel="noopener">Úřad pro ochranu osobních údajů</a>.
+  </p>
+
+  <h2>Spolehlivost a automatizované akce</h2>
+  <p>
+    Appka se při porozumění a vyřízení tvých požadavků spoléhá na
+    rozpoznávání řeči a AI (Google Gemini) a může tvým jménem spouštět
+    automatizované akce: budíky, časovače, připomínky, záznamy v
+    kalendáři, navigaci a další. Stejně jako u každého softwaru se občas
+    může stát, že se to nepovede: appka může povel špatně pochopit, síť
+    nebo služba třetí strany může být nedostupná, nebo appce v tom zabrání
+    chyba v kódu (například budík nezazvoní). Appka je poskytována „tak, jak je“, bez záruky, že se každá automatizovaná akce vždy povede, a
+    vývojář neodpovídá za důsledky selhané nebo nesprávně provedené
+    automatizované akce. U čehokoliv časově kritického nebo důležitého si
+    výsledek si vždy ověř, nespoléhej se výhradně na appku.
+  </p>
+
+  <div class="card">
+    <p style="margin:0">
+      Dotaz k těmhle zásadám nebo ke svým datům? Napiš na
+      <a href="mailto:info@terbivoice.com">info@terbivoice.com</a>.
+    </p>
+  </div>
+
+  <h2>Změny těchto zásad</h2>
+  <p>
+    Pokud se funkce appky změní způsobem, který změní, k jakým datům
+    přistupuje, tahle stránka se odpovídajícím způsobem aktualizuje.
+  </p>
+
+  <footer>
+    Terbi je nezávislý osobní projekt, nemá žádnou spojitost s Google ani Spotify.
+  </footer>
+
+</div>
+</body>
+</html>

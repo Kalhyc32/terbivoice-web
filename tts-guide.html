@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="pageTitle">Terbi – návod na klíč Google Cloud Text-to-Speech</title>
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --bg-input: #171B28;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+    --good: #2DD4A7;
+    --warn: #FFB454;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .subtitle { color: var(--text-muted); margin: 0 0 24px; font-size: 15px; }
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .panel-warn { border-color: rgba(255, 180, 84, 0.35); }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--warn);
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .panel ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-muted); font-size: 13.5px; }
+  .panel li { margin-bottom: 8px; }
+  .panel a { color: var(--accent); }
+  ol.steps { list-style: none; counter-reset: krok; margin: 0; padding: 0; }
+  ol.steps > li {
+    counter-increment: krok;
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 28px;
+  }
+  ol.steps > li::before {
+    content: counter(krok);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(91, 124, 250, 0.15);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  ol.steps p { margin: 2px 0 0; }
+  ol.steps img {
+    display: block;
+    max-width: 100%;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .notice {
+    background: rgba(45, 212, 167, 0.1);
+    border: 1px solid rgba(45, 212, 167, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    margin: 8px 0 32px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  footer { margin-top: 40px; font-size: 13px; color: var(--text-muted); text-align: center; }
+  footer a { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="h1">Jak získat klíč Google Cloud Text-to-Speech</h1>
+  <p class="subtitle" id="subtitle">Postup krok za krokem se snímky obrazovky. Snímky jsou z doby, kdy se appka jmenovala Penny, proto na nich to jméno uvidíš.</p>
+
+  <div class="panel panel-warn">
+    <div class="panel-title" id="panelTitle">
+      <span>&#9432;</span><span id="panelTitleText">Než začneš</span>
+    </div>
+    <ul id="panelList"></ul>
+  </div>
+
+  <ol class="steps" id="steps"></ol>
+
+  <div class="notice" id="transferNotice"></div>
+
+  <a class="cta" id="transferCta" href="/transfer.html">Přenést klíč do telefonu &rarr;</a>
+
+  <footer id="footer">
+    Terbi je nezávislý osobní projekt. Kontakt: <a href="mailto:info@terbivoice.com">info@terbivoice.com</a>
+  </footer>
+</div>
+
+<script>
+const jazyk = (navigator.language || '').toLowerCase().startsWith('cs') ? 'cs' : 'en';
+document.documentElement.lang = jazyk;
+
+const IMG = 'tts-guide/';
+
+const T = {
+  cs: {
+    pageTitle: 'Terbi – návod na klíč Google Cloud Text-to-Speech',
+    h1: 'Jak získat klíč Google Cloud Text-to-Speech',
+    subtitle: 'Postup krok za krokem se snímky obrazovky. Otevři si stránku vedle Google Cloud Console a postupuj podle ní. Snímky jsou z doby, kdy se appka jmenovala Penny, proto na nich to jméno uvidíš.',
+    panelTitle: 'Než začneš',
+    panelList: [
+      'Tenhle klíč Terbi k fungování nepotřebuje. Bez něj mluví hlasem Androidu, zdarma a bez nastavování. Klíč je jen pro kvalitnější hlas.',
+      'Google chce propojenou platební kartu i pro bezplatné množství (1 milion znaků měsíčně zdarma). Bez upozornění ti nic nestrhne a celý postup to několikrát připomíná.',
+      'Celé to zvládneš v telefonu, jen krok s fakturací je delší.',
+    ],
+    steps: [
+      { text: 'Otevři stránku <a href="https://console.cloud.google.com/apis/library/texttospeech.googleapis.com" target="_blank" rel="noreferrer">Text-to-Speech API</a> a přihlas se svým účtem Google.', img: '01.png' },
+      { text: 'Klepni vlevo nahoře na ☰ a pak nahoře v nabídce na „Select a project“.', img: '02.png' },
+      { text: 'V okně s projekty přepni na záložku „All“, ať vidíš všechny projekty, nejen nedávné.', img: '03.png' },
+      { text: 'Když už máš na stejném účtu klíč Gemini, uvidíš tu jeho projekt (na snímku „Penny“). Klepni na něj. Když tam žádný není, klepni vpravo nahoře na „New project“, pojmenuj ho třeba „Terbi“ a potvrď „Create“.', img: '04.png' },
+      { text: 'Vrátíš se na stránku Text-to-Speech API. Klepni na „Enable“.', img: '05.png' },
+      { text: 'U nového projektu Google skoro jistě chce fakturaci. Objeví se „Billing required“, klepni na „Enable billing“.', img: '06.png' },
+      { text: 'Klepni na „Create billing account“. Když žádný fakturační účet nemáš, tady ho založíš.', img: '07.png' },
+      { text: 'Vyber zemi, odsouhlas podmínky a klepni na „Agree & continue“.', img: '08.png' },
+      { text: 'Google tu píše „Don\'t worry, this trial is still free“: nic nestrhne, dokud ručně nezapneš plný placený účet. Klepni na „Add name and address“.', img: '09.png' },
+      { text: 'Vyplň jméno a adresu (jako typ profilu stačí „Individual“) a klepni na „Save“.', img: '10.png' },
+      { text: 'U „Payment method“ klepni na „Add payment method“.', img: '11.png' },
+      { text: 'Klepni na „Add credit or debit card“.', img: '12.png' },
+      { text: 'Vyplň všechny údaje karty a klepni na „Save card“.', img: '13.png' },
+      { text: 'Google ukáže shrnutí. Úplně dole klepni na „Start free“.', img: '14.png' },
+      { text: 'Objeví se „Verify that it\'s you“. Klepni na „Continue“ a v novém okně ověř kartu, obvykle kódem z aplikace banky.', img: '15.png' },
+      { text: 'Vrátíš se na stránku Text-to-Speech API. Klepni ještě jednou na „Enable“.', img: '16.png' },
+      { text: 'Uvidíš „Status: Enabled“, API je zapnuté. Tlačítko „Create credentials“ tady nepoužívej, vede na jiný a zmatenější postup. Pokračuj dalším krokem.', img: '17.png' },
+      { text: 'Klepni vlevo nahoře na ☰ → „APIs and services“ → „Credentials“.', img: '18.png' },
+      { text: 'Na mobilu je tlačítko na nový klíč schované. Klepni na malé svislé tři tečky vpravo nahoře vedle „Credentials“ a pak na „+ Create credentials“.', img: '19.png' },
+      { text: 'Z nabídky zvol „API key“. Ne „OAuth client ID“ ani „Service account“, Terbi potřebuje nejjednodušší typ.', img: '20.png' },
+      { text: 'Pojmenuj klíč, třeba „TTS API key“. U „Select API restrictions“ zvol „Cloud Text-to-Speech API“ a potvrď „OK“. U „Application restrictions“ nech „None“. Klepni na „Create“.', img: '21.png' },
+      { text: 'Klíč se hned ukáže. Zkopíruj ho ikonou vedle něj.', img: '22.png' },
+    ],
+    transferNotice: 'Klíč máš zkopírovaný. Vlož ho do Terbi rovnou v telefonu (Menu → API klíče), nebo ho odsud přenes QR kódem:',
+    transferCta: 'Přenést klíč do telefonu →',
+    footer: 'Terbi je nezávislý osobní projekt. Kontakt: ',
+  },
+  en: {
+    pageTitle: 'Terbi – Google Cloud Text-to-Speech key guide',
+    h1: 'How to get a Google Cloud Text-to-Speech key',
+    subtitle: 'Step by step, with screenshots. Keep this page open next to the Google Cloud Console and follow along. The screenshots are from when the app was called Penny, so you will see that name in them.',
+    panelTitle: 'Before you start',
+    panelList: [
+      'Terbi works without this key. Without it, she speaks with Android\'s own voice, free and with no setup. The key is only for a better voice.',
+      'Google wants a payment card linked even for the free allowance (1 million characters a month free). It does not charge you without warning, and the process reminds you of that several times.',
+      'You can do all of it on your phone; only the billing step takes a bit longer.',
+    ],
+    steps: [
+      { text: 'Open the <a href="https://console.cloud.google.com/apis/library/texttospeech.googleapis.com" target="_blank" rel="noreferrer">Text-to-Speech API</a> page and sign in with your Google account.', img: '01.png' },
+      { text: 'Tap ☰ in the top left, then "Select a project" at the top of the menu.', img: '02.png' },
+      { text: 'In the project picker, switch to the "All" tab so you see every project, not only recent ones.', img: '03.png' },
+      { text: 'If you already made a Gemini key on this account, its project is listed here ("Penny" in the screenshot). Tap it. If there is none, tap "New project" in the top right, name it, for example "Terbi", and confirm with "Create".', img: '04.png' },
+      { text: 'You are back on the Text-to-Speech API page. Tap "Enable".', img: '05.png' },
+      { text: 'For a new project, Google almost certainly asks for billing. "Billing required" appears; tap "Enable billing".', img: '06.png' },
+      { text: 'Tap "Create billing account". If you do not have a billing account yet, this creates one.', img: '07.png' },
+      { text: 'Pick your country, accept the terms and tap "Agree & continue".', img: '08.png' },
+      { text: 'Google says "Don\'t worry, this trial is still free": nothing is charged until you switch to a full paid account yourself. Tap "Add name and address".', img: '09.png' },
+      { text: 'Fill in your name and address ("Individual" is fine as the profile type) and tap "Save".', img: '10.png' },
+      { text: 'Under "Payment method", tap "Add payment method".', img: '11.png' },
+      { text: 'Tap "Add credit or debit card".', img: '12.png' },
+      { text: 'Fill in all the card details and tap "Save card".', img: '13.png' },
+      { text: 'Google shows a summary. Tap "Start free" at the very bottom.', img: '14.png' },
+      { text: '"Verify that it\'s you" appears. Tap "Continue" and verify the card in the new window, usually with a code from your bank\'s app.', img: '15.png' },
+      { text: 'You are back on the Text-to-Speech API page. Tap "Enable" once more.', img: '16.png' },
+      { text: 'You see "Status: Enabled"; the API is on. Do not use the "Create credentials" button here, it leads to a different and more confusing path. Go on with the next step.', img: '17.png' },
+      { text: 'Tap ☰ in the top left → "APIs and services" → "Credentials".', img: '18.png' },
+      { text: 'On a phone, the button for a new key is hidden. Tap the small vertical three dots in the top right next to "Credentials", then "+ Create credentials".', img: '19.png' },
+      { text: 'Pick "API key" from the menu. Not "OAuth client ID" or "Service account": Terbi needs the simplest type.', img: '20.png' },
+      { text: 'Name the key, for example "TTS API key". Under "Select API restrictions", pick "Cloud Text-to-Speech API" and confirm with "OK". Leave "Application restrictions" at "None". Tap "Create".', img: '21.png' },
+      { text: 'The key appears right away. Copy it with the icon next to it.', img: '22.png' },
+    ],
+    transferNotice: 'Key copied. Paste it into Terbi on your phone (Menu → API keys), or move it there from here with a QR code:',
+    transferCta: 'Transfer the key to your phone →',
+    footer: 'Terbi is an independent personal project. Contact: ',
+  },
+};
+const t = T[jazyk];
+
+document.title = t.pageTitle;
+document.getElementById('h1').textContent = t.h1;
+document.getElementById('subtitle').textContent = t.subtitle;
+document.getElementById('panelTitleText').textContent = t.panelTitle;
+document.getElementById('panelList').innerHTML =
+  t.panelList.map((s) => '<li>' + s + '</li>').join('');
+document.getElementById('steps').innerHTML = t.steps
+  .map((k) => '<li><p>' + k.text + '</p><img src="' + IMG + k.img + '" alt=""></li>')
+  .join('');
+document.getElementById('transferNotice').textContent = t.transferNotice;
+document.getElementById('transferCta').textContent = t.transferCta;
+document.getElementById('footer').innerHTML =
+  t.footer + '<a href="mailto:info@terbivoice.com">info@terbivoice.com</a>';
+</script>
+</body>
+</html>

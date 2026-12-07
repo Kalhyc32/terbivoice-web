@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – Terbi</title>
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px 96px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  a.back, a.lang { color: var(--text-muted); font-size: 0.9rem; text-decoration: none; }
+  a.back:hover, a.lang:hover { text-decoration: underline; }
+  h1 { font-size: 1.9rem; margin: 20px 0 4px; letter-spacing: -0.02em; }
+  .updated { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 40px; }
+  h2 { font-size: 1.15rem; margin: 40px 0 12px; }
+  p, li { color: var(--text-muted); }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 10px; }
+  li strong { color: var(--text); }
+  a { color: var(--accent); }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 56px;
+    padding-top: 24px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="back" href="index.html">&larr; Terbi</a>
+    <a class="lang" href="privacy.cs.html">Česká verze</a>
+  </div>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: December 7, 2026</p>
+
+  <p>
+    Terbi (called Penny until December 2026) is a personal, independent voice assistant app. This page explains
+    what data the app accesses, why, and what happens to it. Terbi is built
+    around one rule: it acts when you ask it to, or at a moment you set up
+    yourself (for example a short overview when your phone connects to your
+    car, a reminder or an alarm). You can switch these off in Terbi's menu or
+    cancel them at any time. Nothing else runs, listens further or sends data
+    on Terbi's own initiative.
+  </p>
+
+  <h2>Your own keys</h2>
+  <p>
+    In the version from Google Play, Terbi works with your own Google Gemini
+    API key, and optionally with your own keys for the Google Cloud voice
+    (Text-to-Speech), Geoapify and Spotify. Requests that need these services
+    are sent directly from your phone to the provider under your key, and the
+    provider's terms for that key apply. Under the Gemini API terms, Google may
+    use content sent with an unpaid (free tier) key to improve its products,
+    and human reviewers may read it; with a paid key (billing enabled) it does
+    not. Your keys are stored encrypted on your device and are never sent to
+    the developer.
+  </p>
+
+  <h2>Who operates Terbi</h2>
+  <p>
+    Terbi is developed and operated by an independent developer as a
+    personal project. For GDPR purposes, this individual is the data
+    controller for the data Terbi processes. The contact below is also the contact for the controller (<a href="mailto:info@terbivoice.com">info@terbivoice.com</a>).
+  </p>
+
+  <h2>Legal basis for processing</h2>
+  <p>
+    Terbi processes your data on the basis of your consent, given when
+    you connect a Google or Spotify account, grant Terbi permission to use
+    the microphone, contacts, location, or camera on your phone, or simply
+    use the app. You can withdraw consent at any time (see "Your rights under GDPR" below); Terbi then immediately stops processing the
+    relevant data.
+  </p>
+
+  <h2>Google account</h2>
+  <p>
+    The version of Terbi on Google Play does not sign in to your Google
+    account and requests no permissions to it. Terbi reads your calendar
+    straight from your phone (see "Calendars on your phone" below), and your
+    lists, tasks and thoughts are kept in Terbi on your phone.
+  </p>
+  <p>Only versions that offer moving your earlier data from Google can connect a Google account, and only if you choose to. They then request:</p>
+  <ul>
+    <li><strong>Google Tasks</strong>: to move your earlier lists and tasks into Terbi. Nothing is changed in Google Tasks.</li>
+    <li><strong>Drive (app-created files only)</strong>: Terbi can only see files it created itself (your earlier thoughts and a diagnostic log), never any other file in your Drive.</li>
+  </ul>
+  <p>Terbi never requests broader access to your Google account than this.</p>
+
+  <h2>Spotify account data</h2>
+  <p>
+    If you connect Spotify, Terbi can control playback (play, pause, skip, search,
+    volume) on your behalf. It does not access your listening history, saved
+    library, or any personal data beyond what's needed to control playback.
+  </p>
+
+  <h2>Data on your device</h2>
+  <ul>
+    <li><strong>Microphone</strong>: a small on-device model listens locally for the wake phrase; your voice print (if you enable speaker verification) also stays on the device, and in the encrypted backup file if you make one (see "Backup file" below). After the wake phrase, or when you tap to talk, your speech goes to the speech recognition service of your phone (on most phones provided by Google, which may process it on the device or on its servers under Google's terms). Terbi itself does not record, store or send audio. Only the recognized text of your request is sent to Gemini to be understood and answered.</li>
+    <li><strong>Contacts</strong>: your contact list is read on your device to match a spoken name to a number and is not uploaded. When a request involves a contact ("text Anna"), the name and the details needed for that request can be part of the text sent to Gemini.</li>
+    <li><strong>Call log and SMS</strong>: only if you make Terbi your default digital assistant. Terbi reads the call log on your device to answer questions like "Who called me?", and sends a text message only when you ask for it and confirm it; without confirmation nothing is sent. Names and numbers you ask about can be part of the text sent to Gemini. The call log and your messages are not uploaded anywhere else.</li>
+    <li><strong>Location</strong>: used when you ask for something that needs it: directions, weather "here", places nearby, "where am I", your parking spot, or when to leave for an event in your calendar. For these requests your position is sent to Geoapify (addresses and routes), Open-Meteo (weather, pollen and air quality) or Gemini (questions about places), only as part of that request.</li>
+    <li><strong>Camera</strong>: used only when you explicitly ask Terbi to look at something, or to scan a QR code with a key (read on the device). A photo is sent once to Gemini for an answer and is not stored by the app.</li>
+    <li><strong>Screen</strong>: when you ask "What's on my screen?", Android asks for your consent every time; Terbi then takes a single screenshot, sends it to Gemini to answer and does not store it. There is no continuous recording or streaming.</li>
+    <li><strong>Notifications and messages</strong>: Terbi reads your notifications aloud, summarizes messages or e-mails, or replies to them only when you ask. The text of the messages you ask about is then sent to Gemini. Terbi never reads, stores or acts on notification content on its own.</li>
+    <li><strong>Calendars on your phone</strong>: Terbi reads, adds, changes and deletes events in the calendars on your phone, including Google Calendar, which Android syncs on its own; Terbi does not sign in to Google for this. Deleting asks you first. Event titles and times relevant to your question can be sent to Gemini.</li>
+    <li><strong>Sharing to Terbi</strong>: text, an image or a PDF you share to Terbi from another app is sent to Gemini together with your request.</li>
+  </ul>
+
+  <h2>Where things are stored</h2>
+  <p>
+    Sign-in tokens (Spotify, and Google only in versions that offer moving
+    your earlier data) and your API keys are stored encrypted on your device
+    (Android's secure keystore) and are used only to talk directly to the
+    provider's own servers on your behalf. Terbi does not run its own backend
+    server, and tokens and keys are never sent anywhere else. Your lists,
+    thoughts, notes and app preferences (language, app color, saved parking
+    location, etc.) are stored as files on your device.
+  </p>
+
+    <h2>Data security measures</h2>
+    <p>
+      All communication between Terbi and the services it uses (Google's
+      Gemini API, Spotify and the others listed below) uses HTTPS/TLS
+      encryption in transit. Sign-in tokens and API keys are stored using
+      Android's secure keystore (hardware-backed encryption where the device
+      supports it), never as plain text. Terbi has no backend server of its own. Your calendar, lists, thoughts and other data are never copied to
+      or stored on any server the developer operates. What a request needs
+      passes directly between your device and the provider (for example
+      Google's Gemini API) for the sole purpose of answering that request, and
+      Terbi does not keep it there afterward. No other party, including the
+      developer, has a separate channel to your data.
+    </p>
+
+  <h2>How long Terbi keeps data</h2>
+  <p>
+    Sign-in tokens and app preferences stay on your device until you
+    disconnect the app or uninstall it. Terbi also gradually builds a
+    short list of facts about you (e.g. names of people close to you,
+    preferences) to answer more accurately. The list is stored on your
+    device; facts related to a request are sent to Gemini together with
+    it. The diagnostic log stays on your phone and its oldest entries are
+    removed automatically; it leaves the phone only when you share it
+    yourself with Android's Share and choose where it goes.
+  </p>
+
+  <h2>Backup file</h2>
+  <p>
+    In Menu → Data backup you can save Terbi's data (memory, places, settings
+    and similar) to a file. The file is encrypted with a password you choose
+    (AES-256-GCM) and is saved only where you choose. API keys, sign-ins and
+    permissions are not included. Optionally Terbi saves this file regularly
+    to a folder you pick. The developer never receives it, and without the
+    password nobody can open it.
+  </p>
+
+  <h2>Android backup</h2>
+  <p>
+    On Android 9 and newer, your phone's own backup can keep the things you
+    create in Terbi (lists and tasks, thoughts, "where things are" notes,
+    custom commands, routines, car reminders and settings without secrets) in the backup of your Google account and bring them back on a new phone.
+    Terbi allows this only with end-to-end encryption by your screen lock:
+    without a screen lock nothing is backed up, and neither Google nor the
+    developer can read it. Your voice print, trusted contacts, settings for
+    the locked phone, keys and sign-ins are never part of it. You switch the
+    backup on or off in your phone's settings.
+  </p>
+  <p>
+    Optionally, you can let this backup also keep your places, facts about
+    you that Terbi remembers and "who is who" (nicknames of your contacts).
+    It is off by default; you switch it on yourself in Menu → Data backup,
+    at the end of the setup guide or by voice ("back up my personal stuff
+    too"), and off again the same way, which removes this copy from the next
+    backup. The same end-to-end encryption by your screen lock applies, so
+    neither Google nor the developer can read it. On a new phone Terbi puts
+    these items back only where there is nothing yet.
+  </p>
+
+  <h2>Third-party processing</h2>
+  <p>
+    To understand and answer you, the text of your request (and, when needed,
+    the items described above) is sent to Google's Gemini API. Depending on
+    what you ask and which keys you add, Terbi also uses: the speech
+    recognition service of your phone, Google Cloud Text-to-Speech (optional
+    voice; otherwise your phone's own voice is used), Geoapify (places,
+    addresses and routes), Open-Meteo (weather, pollen, air quality; no
+    account), Spotify (playback control), and public news feeds you choose
+    (download only). Each provider processes only what is needed for your
+    request under its own terms. Terbi does not share your data with
+    advertisers, data brokers or anyone else, and nothing is sold.
+  </p>
+  <p>
+    <strong>Limited Use compliance:</strong> Terbi's use and transfer of
+    information received from Google Workspace APIs (Tasks and Drive, only in versions that can connect a Google account)
+    adheres to the
+    <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
+    including the Limited Use requirements. This data is used only to fulfil
+    the specific request you made in the moment. It is never used, transferred,
+    or sold to develop, train, or improve any generalized or foundational
+    AI/ML model, including Google's Gemini, which Terbi calls only to answer
+    that one request.
+  </p>
+
+  <h2>Crash diagnostics (Firebase Crashlytics)</h2>
+  <p>
+    Terbi uses Firebase Crashlytics to automatically detect and report app
+    crashes and errors, so problems can be found and fixed. What's sent is
+    strictly technical: the exception type and stack trace, and basic
+    device information (phone model, Android version, app version).
+    Crashlytics never receives your conversation content, calendar
+    entries, notes, messages, or anything else from Terbi's own detailed
+    activity log. That stays on your device whether or not a crash occurs. Crashlytics is operated by Google/Firebase
+    under its own privacy terms.
+  </p>
+
+  <h2>International data transfers</h2>
+  <p>
+    Speech recognition, Gemini's responses, and voice output are provided
+    through Google's cloud services, which may process your request on
+    servers outside the European Union/EEA. This processing takes place
+    under Google's own standard contractual clauses and certifications
+    for transferring data outside the EU.
+  </p>
+
+  <h2>Your rights under GDPR</h2>
+  <p>
+    You have the right to access, rectify, erase, restrict the processing
+    of, port, and object to the processing of your data. Because Terbi
+    doesn't run its own server and keeps your data directly on your phone, you already have direct access to it:
+  </p>
+  <ul>
+    <li><strong>Your Spotify account</strong> (and a Google account, in versions that offer it) can be disconnected at any time from within the app, which revokes Terbi's access immediately. Because Terbi doesn't run its own server, there's no separate copy of your data to delete elsewhere.</li>
+    <li><strong>The long-term notes Terbi gradually builds about you</strong> (e.g. names of people close to you, preferences) are deleted by clearing the app's data in your phone's settings (Settings → Apps → Terbi → Storage) or by uninstalling the app.</li>
+    <li><strong>A diagnostic log you shared</strong> (or that a version with a Google account copied to your own Drive) stays where it went until you delete it there; Terbi cannot delete it.</li>
+  </ul>
+  <p>
+    If you need help with any of this, contact the email below. You also
+    have the right to lodge a complaint with a supervisory authority: in the Czech Republic this is the
+    <a href="https://www.uoou.cz" target="_blank" rel="noopener">Office for Personal Data Protection</a>,
+    or the equivalent authority in your own EU member state.
+  </p>
+
+  <h2>Reliability and automated actions</h2>
+  <p>
+    Terbi relies on speech recognition and AI (Google Gemini) to
+    understand and act on your requests, and can trigger automated
+    actions on your behalf: alarms, timers, reminders, calendar entries,
+    navigation, and more. Like any software, these can occasionally fail:
+    a command can be misunderstood, a network or third-party service can
+    be unavailable, or an underlying bug can prevent an action from
+    completing as expected (for example, an alarm not ringing). Terbi is
+    provided "as is," without warranty that any automated action will
+    always succeed, and the developer is not liable for consequences
+    arising from a failed or incorrectly executed automated action. For
+    anything time-critical or important, verify the result yourself
+    rather than relying on Terbi alone.
+  </p>
+
+  <div class="card">
+    <p style="margin:0">
+      Questions about this policy or your data? Contact
+      <a href="mailto:info@terbivoice.com">info@terbivoice.com</a>.
+    </p>
+  </div>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If Terbi's features change in a way that changes what data it accesses,
+    this page will be updated accordingly.
+  </p>
+
+  <footer>
+    Terbi is an independent, personal project, not affiliated with Google or Spotify.
+  </footer>
+
+</div>
+</body>
+</html>

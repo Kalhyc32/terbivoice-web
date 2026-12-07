@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="pageTitle">Přenos klíče Terbi</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.js" integrity="sha512-hAz8pxm1kva4chZWPXQhGehvvlIj1Loka653sQXoYHNj4sgSukoR3ZKyHEOT7kFGVW17wUqD9CbKeviIJ2XFKQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --accent-dark: #3d5bd9;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --bg-input: #171B28;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+    --good: #2DD4A7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 26px; margin: 0 0 8px; }
+  .subtitle { color: var(--text-muted); margin: 0 0 24px; font-size: 15px; }
+  .notice {
+    background: rgba(45, 212, 167, 0.1);
+    border: 1px solid rgba(45, 212, 167, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    margin-bottom: 24px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 8px;
+  }
+  select, input {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14.5px;
+    margin-bottom: 16px;
+  }
+  select:focus, input:focus { outline: none; border-color: var(--accent); }
+  button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+  }
+  button:active { opacity: 0.85; }
+  .error { font-size: 13px; color: #ff5c72; display: none; margin: -8px 0 16px; }
+  .qr-wrap { display: none; flex-direction: column; align-items: center; gap: 14px; padding-top: 20px; }
+  .qr-wrap.visible { display: flex; }
+  .qr-frame { background: white; padding: 16px; border-radius: 12px; }
+  .qr-label { font-size: 13.5px; color: var(--text-muted); text-align: center; }
+  .qr-label b { color: var(--text); font-weight: 600; }
+  footer { margin-top: 32px; font-size: 13px; color: var(--text-muted); text-align: center; }
+  footer a { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="h1">Přenes klíč nebo odkaz do telefonu</h1>
+  <p class="subtitle" id="subtitle">Vlož klíč nebo odkaz, který máš zkopírovaný v počítači. Stránka z něj udělá QR kód a ten pak naskenuješ v appce Terbi.</p>
+
+  <div class="notice" id="notice">Klíč z téhle stránky nikam neodchází. QR kód kreslí přímo tvůj prohlížeč, nic se neposílá ani neukládá.</div>
+
+  <div class="card">
+    <div>
+      <label for="typ" id="typLabel">Co to je</label>
+      <select id="typ">
+        <option value="geoapify">Klíč Geoapify API</option>
+        <option value="google_tts">Klíč Google Cloud Text-to-Speech</option>
+        <option value="gemini">Klíč Gemini API</option>
+        <option value="spotify">Spotify Client ID</option>
+        <option value="live_chat">Odkaz na live chat s Gemini</option>
+      </select>
+    </div>
+    <div>
+      <label for="klic" id="klicLabel">Klíč</label>
+      <input id="klic" type="text" placeholder="Vlož zkopírovaný klíč" autocomplete="off" spellcheck="false">
+      <div class="error" id="chyba">Nejdřív vlož klíč, zatím není z čeho QR kód udělat.</div>
+    </div>
+    <button id="generuj">Vygenerovat QR kód</button>
+
+    <div class="qr-wrap" id="qrWrap">
+      <div class="qr-frame"><canvas id="qrCanvas"></canvas></div>
+      <p class="qr-label" id="qrPopisek"></p>
+    </div>
+  </div>
+
+  <footer id="footer">
+    QR kód vznikl v tvém prohlížeči, nic tuhle stránku neopustilo.<br>
+    Terbi je nezávislý osobní projekt. Kontakt: <a href="mailto:info@terbivoice.com">info@terbivoice.com</a>
+  </footer>
+</div>
+
+<script>
+// Appka jazyk stránky pozná z prohlížeče (navigator.language) - appka nemá
+// vlastní přepínač jako appka Terbi sama, tahle stránka je jen krátká
+// zastávka, ne appka na sledování - "cs" (i "cs-CZ" apod.) appka zobrazí
+// česky, cokoli jiného anglicky (výchozí i pro budoucí uživatele appky
+// mimo ČR/SK, viz project_penny_future_ideas). Appka QR PAYLOAD (typ/klíč)
+// zůstává vždy stejný bez ohledu na jazyk stránky - appka Terbi (viz
+// qr_sken_obrazovka.dart) čte jen pevné anglické identifikátory
+// ('gemini', 'geoapify'...), nikdy zobrazený text.
+const jazyk = (navigator.language || '').toLowerCase().startsWith('cs') ? 'cs' : 'en';
+document.documentElement.lang = jazyk;
+
+const T = {
+  cs: {
+    pageTitle: 'Přenos klíče Terbi',
+    h1: 'Přenes klíč nebo odkaz do telefonu',
+    subtitle: 'Vlož klíč nebo odkaz, který máš zkopírovaný v počítači. Stránka z něj udělá QR kód a ten pak naskenuješ v appce Terbi.',
+    notice: 'Klíč z téhle stránky nikam neodchází. QR kód kreslí přímo tvůj prohlížeč, nic se neposílá ani neukládá.',
+    typLabel: 'Co to je',
+    typy: {
+      geoapify: 'Klíč Geoapify API',
+      google_tts: 'Klíč Google Cloud Text-to-Speech',
+      gemini: 'Klíč Gemini API',
+      spotify: 'Spotify Client ID',
+      live_chat: 'Odkaz na live chat s Gemini',
+    },
+    klicLabel: 'Klíč',
+    odkazLabel: 'Odkaz',
+    klicPlaceholder: 'Vlož zkopírovaný klíč',
+    odkazPlaceholder: 'Vlož odkaz share.gemini.google/…',
+    chyba: 'Nejdřív vlož klíč, zatím není z čeho QR kód udělat.',
+    chybaQr: 'QR kód se nepovedlo vytvořit. Zkus to znovu.',
+    generuj: 'Vygenerovat QR kód',
+    navodApiKlic: 'V telefonu otevři Terbi → Menu → API klíče → <b>Naskenovat QR</b> a namiř telefon na tenhle kód.',
+    navodLiveChat: 'V telefonu otevři Terbi → Menu → API klíče → <b>Naskenovat QR</b> a namiř telefon na tenhle kód. Odkaz se uloží do live chatu s Gemini.',
+    kodJePro: 'Kód je pro: ',
+    footer: 'QR kód vznikl v tvém prohlížeči, nic tuhle stránku neopustilo.<br>Terbi je nezávislý osobní projekt. Kontakt: ',
+  },
+  en: {
+    pageTitle: 'Terbi key transfer',
+    h1: 'Move a key or link to your phone',
+    subtitle: 'Paste the key or link you copied on your computer. This page turns it into a QR code, which you then scan in the Terbi app.',
+    notice: 'The key does not leave this page. Your browser draws the QR code itself; nothing is sent or stored.',
+    typLabel: 'What this is',
+    typy: {
+      geoapify: 'Geoapify API key',
+      google_tts: 'Google Cloud Text-to-Speech key',
+      gemini: 'Gemini API key',
+      spotify: 'Spotify Client ID',
+      live_chat: 'Live chat with Gemini link',
+    },
+    klicLabel: 'Key',
+    odkazLabel: 'Link',
+    klicPlaceholder: 'Paste the copied key',
+    odkazPlaceholder: 'Paste the share.gemini.google/… link',
+    chyba: 'Paste a key first; there is nothing to make a QR code from yet.',
+    chybaQr: 'The QR code could not be created. Please try again.',
+    generuj: 'Generate QR code',
+    navodApiKlic: 'On your phone, open Terbi → Menu → API keys → <b>Scan QR</b> and point the phone at this code.',
+    navodLiveChat: 'On your phone, open Terbi → Menu → API keys → <b>Scan QR</b> and point the phone at this code. The link is saved to live chat with Gemini.',
+    kodJePro: 'This code is for: ',
+    footer: 'The QR code was made in your browser; nothing left this page.<br>Terbi is an independent personal project. Contact: ',
+  },
+};
+const t = T[jazyk];
+
+document.title = t.pageTitle;
+document.getElementById('h1').textContent = t.h1;
+document.getElementById('subtitle').textContent = t.subtitle;
+document.getElementById('notice').textContent = t.notice;
+document.getElementById('typLabel').textContent = t.typLabel;
+for (const volba of document.querySelectorAll('#typ option')) {
+  volba.textContent = t.typy[volba.value];
+}
+document.getElementById('chyba').textContent = t.chyba;
+document.getElementById('generuj').textContent = t.generuj;
+document.getElementById('footer').innerHTML =
+  t.footer + '<a href="mailto:info@terbivoice.com">info@terbivoice.com</a>';
+
+const navodPodleTypu = (typ) => typ === 'live_chat' ? t.navodLiveChat : t.navodApiKlic;
+
+function aktualizovatPopisekPole() {
+  const je = document.getElementById('typ').value === 'live_chat';
+  document.getElementById('klicLabel').textContent = je ? t.odkazLabel : t.klicLabel;
+  document.getElementById('klic').placeholder = je ? t.odkazPlaceholder : t.klicPlaceholder;
+}
+document.getElementById('typ').addEventListener('change', aktualizovatPopisekPole);
+aktualizovatPopisekPole();
+
+document.getElementById('generuj').addEventListener('click', () => {
+  const typ = document.getElementById('typ').value;
+  const klic = document.getElementById('klic').value.trim();
+  const chyba = document.getElementById('chyba');
+  const qrWrap = document.getElementById('qrWrap');
+
+  if (!klic) {
+    chyba.textContent = t.chyba;
+    chyba.style.display = 'block';
+    qrWrap.classList.remove('visible');
+    return;
+  }
+  chyba.style.display = 'none';
+
+  // Appka payload držena stejná napříč jazyky (viz komentář výš u
+  // "const jazyk") - appka Terbi čte jen "typ", ne zobrazený popisek.
+  const payload = 'penny-klic:' + typ + ':' + klic;
+  const canvas = document.getElementById('qrCanvas');
+  QRCode.toCanvas(canvas, payload, { width: 240, margin: 1 }, (err) => {
+    if (err) {
+      chyba.textContent = t.chybaQr;
+      chyba.style.display = 'block';
+      qrWrap.classList.remove('visible');
+      return;
+    }
+    document.getElementById('qrPopisek').innerHTML =
+      navodPodleTypu(typ) + '<br><br>' + t.kodJePro + '<b>' + t.typy[typ] + '</b>';
+    qrWrap.classList.add('visible');
+  });
+});
+
+document.getElementById('klic').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('generuj').click();
+});
+</script>
+</body>
+</html>
