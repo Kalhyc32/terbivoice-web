@@ -60,9 +60,9 @@
   <p class="updated">Poslední aktualizace: 7. prosince 2026</p>
 
   <p>
-    Terbi (do prosince 2026 Penny) je osobní, nezávislá hlasová asistentka. Tahle stránka vysvětluje,
+    Terbi (do prosince 2026 Penny) je osobní, nezávislý hlasový asistent. Tahle stránka vysvětluje,
     k jakým datům appka přistupuje, proč, a co se s nimi děje. Terbi funguje
-    na jednom pravidle: jedná, když ji o to požádáš, nebo ve chvíli, kterou
+    na jednom pravidle: jedná, když o to požádáš, nebo ve chvíli, kterou
     si sám nastavíš (třeba krátký přehled po připojení telefonu k autu,
     připomenutí nebo budík). Tyto věci jde kdykoli vypnout v menu Terbi nebo
     zrušit. Nic jiného z vlastní iniciativy Terbi nespouští, dál neposlouchá
@@ -106,7 +106,7 @@
   <p>Google účet jde propojit jen ve verzích, které nabízejí převod tvých dřívějších dat z Googlu, a jen když se tak rozhodneš. Ty pak žádají:</p>
   <ul>
     <li><strong>Google Úkoly</strong>: k převodu dřívějších seznamů a úkolů do Terbi. V Úkolech Google se nic nezmění.</li>
-    <li><strong>Disk (jen soubory vytvořené appkou)</strong>: Terbi vidí jen soubory, které sama vytvořila (tvoje dřívější myšlenky a diagnostický log), nikdy jiné soubory na tvém Disku.</li>
+    <li><strong>Disk (jen soubory vytvořené appkou)</strong>: Terbi vidí jen soubory, které appka sama vytvořila (tvoje dřívější myšlenky a diagnostický log), nikdy jiné soubory na tvém Disku.</li>
   </ul>
   <p>Terbi nikdy nežádá širší přístup k tvému Google účtu, než tohle.</p>
 
@@ -120,13 +120,13 @@
 
   <h2>Data v telefonu</h2>
   <ul>
-    <li><strong>Mikrofon</strong>: malý model v telefonu poslouchá jen budicí frázi, otisk hlasu (když zapneš ověření hlasu) zůstává taky v telefonu a v šifrované záloze do souboru, když si ji uděláš (viz „Záloha do souboru“ níže). Po budicí frázi nebo klepnutí dostane řeč služba rozpoznávání řeči v telefonu (na většině telefonů od Googlu, která ji podle svých podmínek zpracuje v telefonu nebo na svých serverech). Terbi sama zvuk nenahrává, neukládá ani neposílá. Do Gemini jde jen rozpoznaný text požadavku.</li>
+    <li><strong>Mikrofon</strong>: malý model v telefonu poslouchá jen budicí frázi, otisk hlasu (když zapneš ověření hlasu) zůstává taky v telefonu a v šifrované záloze do souboru, když si ji uděláš (viz „Záloha do souboru“ níže). Po budicí frázi nebo klepnutí dostane řeč služba rozpoznávání řeči v telefonu (na většině telefonů od Googlu, která ji podle svých podmínek zpracuje v telefonu nebo na svých serverech). Terbi zvuk nenahrává, neukládá ani neposílá. Do Gemini jde jen rozpoznaný text požadavku.</li>
     <li><strong>Kontakty</strong>: seznam kontaktů se čte v telefonu kvůli přiřazení jména k číslu a nikam se nenahrává. Když se požadavek týká kontaktu („napiš Anně“), jméno a údaje potřebné k požadavku můžou být součástí textu pro Gemini.</li>
     <li><strong>Výpis hovorů a SMS</strong>: jen když Terbi nastavíš jako výchozího digitálního asistenta. Výpis hovorů Terbi čte v telefonu kvůli otázkám jako „Kdo mi volal?“ a SMS pošle jen na tvůj pokyn a po tvém potvrzení, bez potvrzení nic neodejde. Jména a čísla, na která se ptáš, můžou být součástí textu pro Gemini. Výpis hovorů ani zprávy se jinam nenahrávají.</li>
     <li><strong>Poloha</strong>: jen u požadavků, které ji potřebují: navigace, počasí „tady“, místa v okolí, „kde jsem“, zaparkované auto a kdy vyrazit na událost z kalendáře. Poloha přitom jde do Geoapify (adresy a trasy), Open-Meteo (počasí, pyl, ovzduší) nebo Gemini (otázky na místa), jen jako součást daného požadavku.</li>
     <li><strong>Fotoaparát</strong>: jen když Terbi výslovně požádáš, ať se na něco podívá, nebo k načtení QR kódu s klíčem (čte se v telefonu). Fotka jde jednou do Gemini kvůli odpovědi a appka ji neukládá.</li>
     <li><strong>Obrazovka</strong>: na otázku „Co mám na obrazovce?“ se Android pokaždé zeptá na souhlas, Terbi pak udělá jeden snímek, pošle ho do Gemini kvůli odpovědi a neuloží ho. Žádný průběžný záznam ani přenos.</li>
-    <li><strong>Oznámení a zprávy</strong>: Terbi čte oznámení nahlas, shrnuje zprávy a e-maily nebo na ně odpovídá jen na tvůj pokyn. Text zpráv, na které se ptáš, pak jde do Gemini. Sama od sebe obsah oznámení nečte, neukládá ani na něj nereaguje.</li>
+    <li><strong>Oznámení a zprávy</strong>: Terbi čte oznámení nahlas, shrnuje zprávy a e-maily nebo na ně odpovídá jen na tvůj pokyn. Text zpráv, na které se ptáš, pak jde do Gemini. Bez pokynu obsah oznámení nečte, neukládá ani na něj nereaguje.</li>
     <li><strong>Kalendáře v telefonu</strong>: Terbi čte, přidává, mění a maže události v kalendářích v telefonu, i v Kalendáři Google, který si Android synchronizuje sám; Terbi se kvůli tomu ke Googlu nepřihlašuje. Před smazáním se zeptá. Názvy a časy událostí, které se týkají tvé otázky, můžou jít do Gemini.</li>
     <li><strong>Sdílení do Terbi</strong>: text, obrázek nebo PDF, které Terbi nasdílíš z jiné aplikace, jde do Gemini spolu s tvým požadavkem.</li>
   </ul>
@@ -160,8 +160,8 @@
   <p>
     Přihlašovací tokeny a nastavení appky zůstávají v telefonu, dokud
     appku neodpojíš nebo neodinstaluješ. Terbi si postupně vytváří krátký
-    seznam faktů o tobě (třeba jména blízkých, oblíbené věci), aby odpovídala
-    přesněji. Seznam je uložený v telefonu, fakta související s požadavkem
+    seznam faktů o tobě (třeba jména blízkých, oblíbené věci), aby odpovědi
+    byly přesnější. Seznam je uložený v telefonu, fakta související s požadavkem
     jdou spolu s ním do Gemini. Diagnostický log zůstává v telefonu
     a nejstarší záznamy se z něj mažou samy; z telefonu odejde, jen když ho
     sám nasdílíš přes Sdílet Androidu a vybereš, kam půjde.
@@ -200,7 +200,7 @@
 
   <h2>Zpracování třetími stranami</h2>
   <p>
-    Aby ti Terbi rozuměla a odpověděla, jde text požadavku (a když je
+    Kvůli odpovědi jde text požadavku (a když je
     potřeba, i věci popsané výš) do Google Gemini API. Podle toho, na co se
     ptáš a jaké klíče přidáš, Terbi používá i: službu rozpoznávání řeči
     v telefonu, Google Cloud Text-to-Speech (volitelný hlas, jinak hlas
